@@ -21,3 +21,7 @@ jobs:
           go-version: '1.26.x'
           cache: false
       - run: go test ./...
+      - name: Test installer with Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/install-windows.ps1

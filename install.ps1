@@ -67,12 +67,15 @@ function Install-CookingDone {
     $version = '0.4.0'
     $bundleCommit = 'baf6111e38c3c39b2533f7fdfe6900e9d1586cf2'
     $repository = 'https://raw.githubusercontent.com/mesutfd/cooking-done-plugin'
-    switch ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()) {
-        'X64' {
+    # WOW64 exposes the native architecture separately to a 32-bit process.
+    $processor = $env:PROCESSOR_ARCHITEW6432
+    if (-not $processor) { $processor = $env:PROCESSOR_ARCHITECTURE }
+    switch ($processor) {
+        'AMD64' {
             $architecture = 'amd64'
             $checksum = 'f6b6962f57d3a9780834911f15f281d363ba0847d2277dfbb57502fa3c634d19'
         }
-        'Arm64' {
+        'ARM64' {
             $architecture = 'arm64'
             $checksum = '938aef1f10fc72e498726331c354be1e35912267d812f619bb036fe7abd422cc'
         }

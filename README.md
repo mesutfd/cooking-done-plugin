@@ -1,43 +1,69 @@
 # Cooking Done Plugin
 
-**A microwave ding when Codex or Claude Code finishes.** Cooking Done Plugin is a task completion sound for OpenAI Codex and Claude Code in the terminal and desktop apps. It plays once when a local coding turn takes **30 seconds or longer**.
-
-The ZIP includes the executable and the sound. Users can install it without Python, Go, or a package manager. [Hear the microwave sound](plugins/cooking-done/assets/microwave.wav?raw=1)
+**A microwave ding for OpenAI Codex and Claude Code.** Cooking Done Plugin plays a task completion sound once when a local coding turn takes **30 seconds or longer**.
 
 ## Quick install
 
-Run the command for your client. The installer picks the right ZIP for your system, checks its SHA-256 checksum, and installs the plugin for your user account.
+Choose [Codex](#codex) or [Claude Code](#claude-code) and paste the command for your OS. The installer downloads and verifies the right bundle for your machine. No Python or Go required.
 
-### macOS, Linux, and WSL
+### Codex
 
-**Codex**
+Use the Codex CLI or the ChatGPT desktop app.
+
+**macOS, Linux, or WSL**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.sh | sh -s -- codex
 ```
 
-**Claude Code**
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.sh | sh -s -- claude
-```
-
-### Windows PowerShell
-
-**Codex**
+**Windows PowerShell**
 
 ```powershell
 & ([ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.ps1'))) codex
 ```
 
-**Claude Code**
+If the installer opens a plugin page in the ChatGPT app, click **Install**. Then reopen Codex and trust both CookingDone hooks, **UserPromptSubmit** and **Stop**.
+
+- **CLI** — Look for **Hooks need review** on startup or run `/hooks`.
+- **ChatGPT desktop app** — Open **Settings → Hooks**.
+
+### Claude Code
+
+Install the Claude Code CLI first. The same setup enables the plugin in Claude Desktop’s local Code sessions. [Get the Claude Code CLI](https://code.claude.com/docs/en/setup)
+
+**macOS, Linux, or WSL**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.sh | sh -s -- claude
+```
+
+**Windows PowerShell**
 
 ```powershell
 & ([ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.ps1'))) claude
 ```
 
-- **Codex** requires the CLI or the ChatGPT desktop app. If the installer opens a plugin page in the app, select **Install**. Reopen Codex and trust **UserPromptSubmit** and **Stop** in the hook review.
-- **Claude Code** requires the CLI for setup. After installing, start a new Claude Code session or a **Local** session in the **Code** tab in Claude Desktop. Accept workspace trust if prompted. [Get the Claude Code CLI](https://code.claude.com/docs/en/setup)
+Start a new Claude Code session. In Claude Desktop, open the **Code** tab and choose a **Local** session. Accept workspace trust if prompted.
+
+## Use and test
+
+Run a local coding turn that takes at least 30 seconds. The ding plays automatically when the turn ends. [Hear the microwave sound](plugins/cooking-done/assets/microwave.wav?raw=1)
+
+To test the sound right away, open a terminal in the folder printed as **CookingDone files** by the installer, or in the folder where you extracted the ZIP.
+
+**Windows PowerShell or Command Prompt**
+
+```powershell
+.\plugins\cooking-done\hooks\cooking-done.exe --test-sound
+```
+
+**macOS, Linux, or WSL**
+
+```sh
+./plugins/cooking-done/hooks/cooking-done --test-sound
+```
+
+Windows uses its built-in WAV playback API. macOS uses `afplay`. Linux uses an available WAV player such as `pw-play`, `paplay`, or `aplay`. WSL can also use Windows audio when Windows interop is enabled.
 
 ## Download
 
@@ -86,26 +112,6 @@ claude plugin install cooking-done --marketplace ./
 
 Start a new Claude Code session. In Claude Desktop, open the **Code** tab and choose a **Local** environment. Accept the workspace trust prompt if shown. Claude Desktop reads the user-scoped plugin installation from the same machine. On Windows, choose a native local Code session because Claude Desktop’s WSL session type skips plugins. [Claude Code plugin installation](https://code.claude.com/docs/en/plugins/install), [Claude Desktop plugin support](https://code.claude.com/docs/en/desktop#install-plugins)
 
-## Use and test
-
-Start a local turn that takes at least 30 seconds. The sound plays automatically when the turn ends. Ordinary Chat tabs do not run coding hooks. The sound plays on the machine that runs the session. [Codex hooks](https://learn.chatgpt.com/docs/hooks), [Claude plugin features by surface](https://claude.com/docs/plugins/platform-support)
-
-To test audio immediately, run the bundled executable from the folder printed by the quick installer or where you extracted the ZIP.
-
-**Windows PowerShell or Command Prompt**
-
-```powershell
-.\plugins\cooking-done\hooks\cooking-done.exe --test-sound
-```
-
-**macOS, Linux, or WSL**
-
-```sh
-./plugins/cooking-done/hooks/cooking-done --test-sound
-```
-
-Windows uses its built-in WAV playback API. macOS uses `afplay`. Linux uses an available WAV player such as `pw-play`, `paplay`, or `aplay`. WSL can also use Windows audio when Windows interop is enabled.
-
 ## Troubleshooting
 
 | Symptom | What to check |
@@ -128,7 +134,7 @@ claude plugin uninstall cooking-done@cooking-done-local
 
 ## How it works
 
-The `UserPromptSubmit` hook starts a local timer. The `Stop` hook removes that timer and plays the WAV if the turn reached 30 seconds. Timer files store a name derived from a session or turn ID and a file timestamp. Prompt text stays out of the timer data.
+The `UserPromptSubmit` hook starts a local timer. The `Stop` hook removes that timer and plays the WAV on the machine running the session if the turn reached 30 seconds. Timer files store a name derived from a session or turn ID and a file timestamp. Prompt text stays out of the timer data. [Codex hooks](https://learn.chatgpt.com/docs/hooks), [Claude plugin features by surface](https://claude.com/docs/plugins/platform-support)
 
 ## Build from source
 

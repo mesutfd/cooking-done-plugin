@@ -4,6 +4,41 @@
 
 The ZIP includes the executable and the sound. Users can install it without Python, Go, or a package manager. [Hear the microwave sound](plugins/cooking-done/assets/microwave.wav?raw=1)
 
+## Quick install
+
+Run the command for your client. The installer picks the right ZIP for your system, checks its SHA-256 checksum, and installs the plugin for your user account.
+
+### macOS, Linux, and WSL
+
+**Codex**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.sh | sh -s -- codex
+```
+
+**Claude Code**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.sh | sh -s -- claude
+```
+
+### Windows PowerShell
+
+**Codex**
+
+```powershell
+& ([ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.ps1'))) codex
+```
+
+**Claude Code**
+
+```powershell
+& ([ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/mesutfd/cooking-done-plugin/main/install.ps1'))) claude
+```
+
+- **Codex** requires the CLI or the ChatGPT desktop app. If the installer opens a plugin page in the app, select **Install**. Reopen Codex and trust **UserPromptSubmit** and **Stop** in the hook review.
+- **Claude Code** requires the CLI for setup. After installing, start a new Claude Code session or a **Local** session in the **Code** tab in Claude Desktop. Accept workspace trust if prompted. [Get the Claude Code CLI](https://code.claude.com/docs/en/setup)
+
 ## Download
 
 Choose the ZIP for the machine that runs your coding session.
@@ -14,7 +49,7 @@ Choose the ZIP for the machine that runs your coding session.
 | macOS | [Intel Mac](dist/cooking-done-0.4.0-macos-amd64.zip?raw=1) | [Apple Silicon](dist/cooking-done-0.4.0-macos-arm64.zip?raw=1) |
 | Linux or WSL | [Linux x64](dist/cooking-done-0.4.0-linux-amd64.zip?raw=1) | [Linux ARM64](dist/cooking-done-0.4.0-linux-arm64.zip?raw=1) |
 
-## Install
+## Manual install
 
 Extract the ZIP to a folder you can keep. The folder should contain the `plugins` directory and the hidden marketplace directories. Run the setup commands from that folder.
 
@@ -55,7 +90,7 @@ Start a new Claude Code session. In Claude Desktop, open the **Code** tab and ch
 
 Start a local turn that takes at least 30 seconds. The sound plays automatically when the turn ends. Ordinary Chat tabs do not run coding hooks. The sound plays on the machine that runs the session. [Codex hooks](https://learn.chatgpt.com/docs/hooks), [Claude plugin features by surface](https://claude.com/docs/plugins/platform-support)
 
-To test audio immediately, run the bundled executable from the extracted folder.
+To test audio immediately, run the bundled executable from the folder printed by the quick installer or where you extracted the ZIP.
 
 **Windows PowerShell or Command Prompt**
 
@@ -82,7 +117,7 @@ Windows uses its built-in WAV playback API. macOS uses `afplay`. Linux uses an a
 
 ## Update or uninstall
 
-To update, finish active turns, quit the client, and extract the new bundle into the same marketplace folder. For Codex CLI, run `codex plugin add cooking-done@cooking-done-local` again, then review the updated hooks at startup. For Claude Code, restart the client.
+To update, finish active turns, quit the client, and run the same quick install command again. If you installed manually, extract the new bundle into the same marketplace folder. For a manual Codex CLI update, run `codex plugin add cooking-done@cooking-done-local` again. Reopen the client and review the updated hooks if prompted.
 
 To uninstall, run the command for your client, or remove **CookingDone** in the desktop app’s plugin manager.
 

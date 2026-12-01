@@ -1,0 +1,12 @@
+{
+  "name": "cooking-done-local",
+  "description": "CookingDone plays a microwave sound after a long turn.",
+  "owner": { "name": "CookingDone" },
+  "plugins": [
+    {
+      "name": "cooking-done",
+      "source": "./plugins/cooking-done",
+      "description": "Plays a microwave completion sound after a turn of 30 seconds or longer."
+    }
+  ]
+}

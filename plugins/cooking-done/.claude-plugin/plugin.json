@@ -1,0 +1,8 @@
+{
+  "name": "cooking-done",
+  "displayName": "CookingDone",
+  "version": "0.4.0",
+  "description": "Plays a microwave completion recording when a Claude Code turn finishes after 30 seconds or more.",
+  "author": { "name": "CookingDone" },
+  "hooks": "./hooks/claude.json"
+}

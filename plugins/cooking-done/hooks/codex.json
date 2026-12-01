@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/hooks/cooking-done\"",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -NonInteractive -Command \"& (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/cooking-done.exe')\"",
+            "statusMessage": "Starting the CookingDone timer",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/hooks/cooking-done\"",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -NonInteractive -Command \"& (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/cooking-done.exe')\"",
+            "statusMessage": "Checking the CookingDone timer",
+            "timeout": 18
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "cooking-done",
+  "version": "0.4.0",
+  "description": "Plays a microwave completion recording when a Codex turn finishes after 30 seconds or more.",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "CookingDone",
+    "shortDescription": "Your code is ready",
+    "category": "Productivity"
+  }
+}

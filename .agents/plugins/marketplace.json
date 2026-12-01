@@ -1,0 +1,12 @@
+{
+  "name": "cooking-done-local",
+  "interface": { "displayName": "CookingDone" },
+  "plugins": [
+    {
+      "name": "cooking-done",
+      "source": { "source": "local", "path": "./plugins/cooking-done" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/cooking-done",
+            "args": ["--claude"],
+            "statusMessage": "Starting the CookingDone timer",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/cooking-done",
+            "args": ["--claude"],
+            "statusMessage": "Checking the CookingDone timer",
+            "timeout": 18
+          }
+        ]
+      }
+    ]
+  }
+}
